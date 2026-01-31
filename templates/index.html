@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wire Detection Dataset</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .upload-section { border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 30px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .gallery img { width: 100%; height: auto; border-radius: 4px; }
+        .card { border: 1px solid #eee; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Wire Extraction Pipeline</h1>
+    
+    <div class="upload-section">
+        <h2>1. Upload Wire Images</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" required accept="image/*" multiple>
+            <button type="submit">Upload & Auto-Process All</button>
+        </form>
+    </div>
+
+    <div class="upload-section" style="border-color: #2196F3;">
+        <h2>3. Train Wire AI</h2>
+        <p>Once you have enough images (original + augmented), train the Neural Network.</p>
+        <form action="/train" method="post">
+            <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; font-size: 1.1em; border: none; cursor: pointer;">
+                🧠 TRAIN MODEL NOW
+            </button>
+        </form>
+    </div>
+
+    <div class="upload-section" style="border-color: #FF5722;">
+        <h2>4. Live Camera</h2>
+        <p>Test the detection on real-time video.</p>
+        <a href="/live" style="background-color: #FF5722; color: white; padding: 10px 20px; font-size: 1.1em; border: none; cursor: pointer; text-decoration: none; display: inline-block;">
+            🔴 START LIVE CAMERA
+        </a>
+    </div>
+
+    <h2>Dataset (Images & Generated Masks)</h2>
+    <div class="gallery">
+        {% for img in images %}
+        <div class="card">
+            <a href="/view/{{ img }}">
+                <img src="/image/{{ img }}" loading="lazy">
+                <br>
+                {{ img }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
